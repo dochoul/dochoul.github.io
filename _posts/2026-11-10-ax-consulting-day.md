@@ -8,8 +8,6 @@ description: "회사 AX Consulting Day에 컨설턴트로 참여했다. 만드�
 image: /assets/ax-consulting-day/main.png
 ---
 
-## 70개 사가 신청했다
-
 ![AX 1:1 Consulting Day](/assets/ax-consulting-day/main.png)
 
 회사 AX 1:1 Consulting Day라는 행사가 열렸다. 2027년 AX 전략을 준비하는 기업 담당자와 1:1로 상담하는 자리인데, 예약제로 2주 동안 모집하니 70개 사가 신청했다. 수용 좌석은 50석. 1·2회차는 삼성역 외부 회의실, 3·4회차는 회사 사무실에서 진행했다. 나는 1·2회차에 동료 둘과 함께 컨설턴트로 참여했다.

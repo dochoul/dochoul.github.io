@@ -7,7 +7,9 @@
   list.className = 'post-toc-list';
 
   var entries = [];
-  var blockScrollUntil = 0;
+  var isBlocked = false;
+  var pinnedY = null;
+  var idleTimer = null;
 
   headings.forEach(function (heading) {
     var link = document.createElement('a');
@@ -22,12 +24,23 @@
     entries.push({ link: link, heading: heading });
   });
 
-  // 클릭 시 즉시 활성화, 스크롤 핸들러 600ms 차단
+  // 클릭 시 즉시 활성화하고, 스크롤이 멈출 때까지 scroll-spy 차단.
+  // 멈춘 뒤에도 그 위치에서 다시 움직이기 전까지는 클릭한 항목을 유지한다.
+  // (스크롤이 아예 일어나지 않는 클릭도 타이머로 차단이 풀린다)
+  function releaseWhenIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      isBlocked = false;
+      pinnedY = window.scrollY;
+    }, 150);
+  }
+
   entries.forEach(function (entry) {
     entry.link.addEventListener('click', function () {
       entries.forEach(function (e) { e.link.classList.remove('is-active'); });
       entry.link.classList.add('is-active');
-      blockScrollUntil = Date.now() + 600;
+      isBlocked = true;
+      releaseWhenIdle();
     });
   });
 
@@ -38,7 +51,11 @@
   function updateActive() {
     ticking = false;
 
-    if (Date.now() < blockScrollUntil) return;
+    if (isBlocked) return;
+    if (pinnedY !== null) {
+      if (Math.abs(window.scrollY - pinnedY) < 2) return;
+      pinnedY = null;
+    }
 
     var threshold = 80;
     var scrollY = window.scrollY;
@@ -81,6 +98,7 @@
   }
 
   function onScroll() {
+    if (isBlocked) releaseWhenIdle();
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(updateActive);

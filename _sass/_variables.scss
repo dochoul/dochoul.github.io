@@ -15,6 +15,7 @@
   --color-on-shade: #ffffff;
   --color-shadow: rgba(0, 0, 0, 0.2);
   --color-title-dim: rgba(0, 0, 0, 0.3);
+  --color-img-border: #e0e0e0;
   color-scheme: light;
 }
 
@@ -36,6 +37,7 @@
     --color-on-shade: #1a1a1a;
     --color-shadow: rgba(0, 0, 0, 0.6);
     --color-title-dim: rgba(255, 255, 255, 0.3);
+    --color-img-border: #333333;
     color-scheme: dark;
   }
 }
@@ -56,6 +58,7 @@
   --color-strong-text: #ffffff;
   --color-on-shade: #1a1a1a;
   --color-shadow: rgba(0, 0, 0, 0.6);
+  --color-img-border: #333333;
   color-scheme: dark;
 }
 
